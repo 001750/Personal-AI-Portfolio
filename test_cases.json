@@ -1,0 +1,10 @@
+[
+  {"id": "01", "file": "samples/input_01.txt", "expected_owners": ["Ravi", "Priya", "Anil"], "note": "clear owners + deadlines"},
+  {"id": "02", "file": "samples/input_02.txt", "expected_owners": ["Meena", "Karthik"], "note": "mixed discussion and tasks"},
+  {"id": "03", "file": "samples/input_03.txt", "expected_owners": [], "note": "no action items at all (should return empty list)"},
+  {"id": "04", "file": "samples/input_04.txt", "expected_owners": ["Sana", null], "note": "one task has no owner (owner must be null, not invented)"},
+  {"id": "05", "file": "samples/input_05.txt", "expected_owners": ["Divya", "Imran"], "note": "informal wording / abbreviations"},
+  {"id": "06", "file": "samples/input_06.txt", "expected_owners": ["Arjun"], "note": "urgent task, tests priority"},
+  {"id": "07", "file": "samples/input_07.txt", "expected_owners": ["Lakshmi", "Vikram", "Nisha"], "note": "longer notes, three owners"},
+  {"id": "08", "file": "samples/input_08.txt", "expected_owners": ["Rahul"], "note": "decision + one task (decision must not become a task)"}
+]
