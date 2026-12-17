@@ -1,17 +1,16 @@
 # AI Mini-Project: Meeting Notes → Action Items (JSON)
 
-## 1. Problem (one line)
-After meetings, people lose time and miss tasks because action items are buried in free-text notes; this tool extracts them as structured JSON (task, owner, deadline, priority).
+## 1. Problem 
+This project solves the problem of missed or forgotten meeting tasks by automatically extracting action items, assigned owners, deadlines, and priorities from unstructured meeting notes into structured JSON format.
 
 ## 2. Solution: how it works
-1. Input: meeting notes as plain text (`samples/input_XX.txt` or `--text`).
-2. `extractor.py` sends the notes to an LLM with a system prompt from `prompts.py` (temperature 0 for repeatability).
-3. The model must return JSON only: `meeting_title`, `action_items[]`, `decisions[]`.
-4. `parse_json()` strips code fences and parses the output; invalid JSON counts as a failure.
-5. `validate()` runs safety checks: required fields present, priority is allowed, and the owner's name really appears in the notes (hallucination check).
-6. Output is printed as JSON, with a "Review needed" warning if any check fails.
-
-Prompts: see `prompts.py` (V1 = baseline, V2 = improved).
+1. 1. The user provides meeting notes as plain text.
+2. The extractor.py file sends the notes to the AI model using prompts from prompts.py.
+3. The AI extracts the meeting title, action items, assigned owners, deadlines, priorities, and decisions.
+4. The parse_json() function converts the AI response into valid JSON format.
+5. The validate() function checks the required fields, priority values, and owner names.
+6. The program displays the final JSON output.
+7. If any information is missing or incorrect, a "Review needed" warning is displayed.
 
 ## 3. Run it
 ```bash
@@ -28,8 +27,34 @@ python extractor.py --text "Ravi will send the report by Friday."
 Windows PowerShell: use `$env:GEMINI_API_KEY="..."` instead of `export`.
 
 ## 4. Sample input → output
-See `samples/input_01.txt` and `sample_output_01.json` (**replace with your real output after running**).
+sample input
+Project Meeting
 
+Ravi will prepare the project report by Friday.
+Priya will complete the presentation by Monday.
+The team decided to conduct the next review meeting next Wednesday.
+
+ sample output 
+{
+  "meeting_title": "Project Meeting",
+  "action_items": [
+    {
+      "task": "Prepare the project report",
+      "owner": "Ravi",
+      "deadline": "Friday",
+      "priority": "medium"
+    },
+    {
+      "task": "Complete the presentation",
+      "owner": "Priya",
+      "deadline": "Monday",
+      "priority": "medium"
+    }
+  ],
+  "decisions": [
+    "The next review meeting will be conducted next Wednesday."
+  ]
+}
 ## 5. Testing
 - 8 test cases in `test_cases.json` (clear tasks, no tasks, unassigned task, informal text, urgent task, long notes, decision vs task).
 - Run `python evaluate.py --version v1` then `--version v2`.
