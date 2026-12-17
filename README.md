@@ -73,4 +73,4 @@ Change made: V1 (one-line prompt) → V2 (strict schema + rules: no invention, n
 | Missed tasks | Tested with an "informal wording" case; human skim still recommended |
 
 ## 8. My individual contribution
-*(Write 3-4 lines in your own words: what you designed, what you changed after testing, what you learned.)*
+I developed this project to automatically convert unstructured meeting notes into structured JSON format. I worked on designing AI prompts, extracting action items, identifying task owners and deadlines, and validating the generated output. I also improved the prompts to reduce incorrect information and maintain consistent results. Through this project, I gained practical knowledge of Python programming, AI language models, prompt engineering, JSON handling, and responsible AI usage.
